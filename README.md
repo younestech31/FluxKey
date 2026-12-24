@@ -2,75 +2,68 @@
 
 **لوحة مفاتيح Android لتقليل استنتاج النص المكتوب من حركة الأصابع المصوّرة.**
 
-FluxKey مشروع لوحة إدخال أصلية لنظام Android (IME). المبدأ الأساسي هو إعادة توزيع مفاتيح الأحرف والأرقام عشوائياً عند كل مرة تظهر فيها لوحة المفاتيح، بحيث لا يستطيع المراقب الذي يرى حركة الأصابع فقط افتراض أن كل موضع على الشاشة يقابل دائماً الحرف نفسه.
+FluxKey هو مشروع لوحة إدخال نظامية (IME) تغيّر مواقع مفاتيح الأحرف والأرقام عند كل فتح للوحة، بهدف تقليل قابلية استنتاج النص من حركة الأصابع عندما لا يستطيع المراقب قراءة تخطيط اللوحة الحالي.
 
-> **حدود الحماية:** يستهدف FluxKey تقليل هجمات استنتاج الكتابة من حركة الأصابع عندما لا يستطيع المهاجم قراءة تخطيط لوحة المفاتيح الحالي. إذا كانت الشاشة ومفاتيحها ظاهرة بوضوح في الفيديو، أو كان الجهاز/نظام التشغيل مخترقاً، فإن تغيير الترتيب وحده لا يمنع الهجوم. لا نصف المنتج بأنه حماية مطلقة أو مانع شامل لتسجيل المفاتيح.
+> **حدود الحماية:** تغيير الترتيب لا يحمي إذا كانت الشاشة ومفاتيحها واضحة في الفيديو، ولا يحمي جهازاً أو نظام تشغيل مخترقاً، ولا يمنع كل قنوات الاستدلال البصري أو السلوكي. لا نقدم وعداً بالحماية المطلقة.
 
 ## حالة المشروع
 
-المستودع بدأ بملف README فقط. هذا الفرع يؤسس تعريف المنتج، ونموذج التهديد، والمعمارية، وخطة التنفيذ والاختبار. لم يبدأ تنفيذ التطبيق بعد.
+- **Foundation:** موثق في Pull Request #1.
+- **Android IME Spike:** نُفذ هيكله الأولي في Pull Request #2.
+- **التحقق:** نجح CI في Run #11 وأنتج APK تجريبياً؛ اختبار جهاز Android فعلي ما زال مطلوباً، لذلك لم تُغلق المرحلة الأولى بعد.
+- **الإصدار الحالي:** نموذج اختبار حرف واحد، وليس لوحة المفاتيح العشوائية النهائية.
 
-## القرارات الأساسية
+## الروابط
 
-- **المنصة الأولى:** Android فقط.
-- **نوع التطبيق:** لوحة مفاتيح نظامية عبر InputMethodService، وليست نافذة عائمة أو لوحة داخل تطبيق واحد.
-- **اللغة الأساسية:** Kotlin.
-- **المبدأ الأمني:** ترتيب جديد باستخدام مولّد عشوائي آمن تشفيرياً في كل مرة تظهر فيها لوحة المفاتيح.
-- **الخصوصية:** دون حسابات أو خادم أو تحليلات أو إعلانات أو جمع للنص المدخل. لا تُطلب صلاحية الإنترنت في الإصدار الأول.
-- **المحتوى الأول:** لوحة رقمية عشوائية ولوحة نصية عربية/فرنسية/إنجليزية، مع تعطيل التنبؤ والتعلم الشخصي داخل FluxKey.
+- [خطة التأسيس ومعمارية المنتج — PR #1](https://github.com/younestech31/FluxKey/pull/1)
+- [Android IME Spike — PR #2](https://github.com/younestech31/FluxKey/pull/2)
+- [خطة التنفيذ في Linear](https://linear.app/younesrahal/project/fluxkey-dd2d833bdeea)
+- [توثيق المرحلة الأولى](docs/PHASE_1_IME_SPIKE.md)
+
+## القرارات التقنية
+
+- Android أولاً، باستخدام Kotlin.
+- لوحة نظامية أصلية عبر InputMethodService، وليست نافذة Overlay أو WebView.
+- إرسال المفاتيح إلى التطبيق المستهدف عبر InputConnection.
+- توليد الترتيب لاحقاً بواسطة SecureRandom وFisher–Yates.
+- ترتيب جديد في كل جلسة ظهور، مع ثباته أثناء الجلسة.
+- لا صلاحية INTERNET، ولا حسابات أو تحليلات أو إعلانات أو سجل كتابة أو تعلم شخصي.
 
 ## خريطة الوثائق
 
 | الوثيقة | الغرض |
 |---|---|
-| [ملخص المنتج](docs/PRODUCT_BRIEF.md) | المشكلة، المستخدمون، النطاق، مبادئ UX ومعايير النجاح |
-| [نموذج التهديد](docs/THREAT_MODEL.md) | ما الذي نحميه، من المهاجم، وحدود الحماية |
-| [المعمارية](docs/ARCHITECTURE.md) | مكونات التطبيق، تدفق الإدخال، دورة حياة IME ومحرك التبديل |
-| [الأمن والخصوصية](docs/SECURITY_PRIVACY.md) | ضوابط البيانات والصلاحيات والسجلات وسلسلة التوريد |
-| [خارطة الطريق](docs/ROADMAP.md) | المراحل وبوابات القبول وترتيب التنفيذ |
-| [استراتيجية الاختبار](docs/TEST_STRATEGY.md) | الاختبارات الوظيفية والأمنية وتجارب قياس مقاومة الاستدلال |
-| [دليل التطوير](docs/DEVELOPMENT.md) | بنية الشفرة، قواعد المساهمات وضوابط الوكلاء البرمجيين |
-| [قائمة الإصدار](docs/RELEASE_CHECKLIST.md) | شروط الإطلاق والتوزيع |
-| [ADR-0001](docs/decisions/ADR-0001-ANDROID-KOTLIN-IME.md) | قرار المنصة والتقنيات |
-| [ADR-0002](docs/decisions/ADR-0002-SESSION-RANDOMIZATION.md) | قرار التبديل العشوائي لكل جلسة |
+| [PRODUCT_BRIEF](docs/PRODUCT_BRIEF.md) | تعريف المنتج والنطاق والمتطلبات |
+| [THREAT_MODEL](docs/THREAT_MODEL.md) | نموذج التهديد وحدود الحماية |
+| [ARCHITECTURE](docs/ARCHITECTURE.md) | المعمارية وتدفق الإدخال |
+| [SECURITY_PRIVACY](docs/SECURITY_PRIVACY.md) | الأمن والخصوصية والصلاحيات |
+| [ROADMAP](docs/ROADMAP.md) | مراحل التنفيذ وبوابات القبول |
+| [TEST_STRATEGY](docs/TEST_STRATEGY.md) | الاختبارات والتقييم الأمني |
+| [DEVELOPMENT](docs/DEVELOPMENT.md) | إعداد بيئة التطوير وقواعد المساهمة |
+| [PHASE_1_IME_SPIKE](docs/PHASE_1_IME_SPIKE.md) | طريقة بناء واختبار النموذج الأولي |
+| [RELEASE_CHECKLIST](docs/RELEASE_CHECKLIST.md) | شروط الإصدار |
+| [AGENTS](AGENTS.md) | تعليمات وكلاء البرمجة |
 
-## الشكل المعماري المختصر
+## بنية المرحلة الأولى
 
 ~~~text
 Android System
-    |
-    v
-FluxKeyInputMethodService
-    |
-    +--> InputProfileResolver
-    |
-    +--> KeyboardSessionCoordinator
-    |       |
-    |       +--> Secure LayoutGenerator (SecureRandom + Fisher-Yates)
-    |       +--> KeyboardLayoutCatalog (Arabic / French AZERTY / English QWERTY)
-    |
-    +--> KeyboardRenderer
-    |
-    +--> InputDispatcher
-             |
-             v
-       Android InputConnection
-             |
-             v
-       Target application
+  -> FluxKeyInputMethodService
+  -> temporary F test key
+  -> InputConnection.commitText
+  -> focused host field
 ~~~
 
-يجب أن تبقى طبقة توليد الترتيب مستقلة عن الواجهة، وأن تظل طبقة الإدخال محدودة في إرسال ضغطات المفاتيح المقصودة. لا تحتاج FluxKey إلى قراءة النص الموجود في الحقل كي تعمل.
+النموذج الحالي يثبت مسار التسجيل والإدخال فقط. محرك التبديل العشوائي واللوحات العربية/الفرنسية/الإنجليزية تأتي في مراحل لاحقة.
 
-## مصادر تقنية مرجعية
+## إعداد البناء الحالي
 
-- [Android: Create an input method](https://developer.android.com/develop/ui/views/touch-and-input/creating-input-method)
-- [Android: InputMethodService API](https://developer.android.com/reference/android/inputmethodservice/InputMethodService)
-- [Android: SecureRandom API](https://developer.android.com/reference/java/security/SecureRandom)
-- [Android security checklist](https://developer.android.com/privacy-and-security/security-tips)
-- [Towards a General Video-based Keystroke Inference Attack — USENIX Security 2023](https://www.usenix.org/conference/usenixsecurity23/technical-sessions)
-- [EyeTell — IEEE Symposium on Security and Privacy 2018](https://doi.org/10.1109/SP.2018.00010)
+| المكون | الإصدار |
+|---|---|
+| Android Gradle Plugin | 9.4.0 |
+| Gradle | 9.6.0 |
+| JDK | 17 |
+| compileSdk / targetSdk | 37 |
+| minSdk | 26 (مقترح مؤقتاً) |
 
-## قاعدة غير قابلة للتفاوض
-
-أي ميزة تتطلب تسجيل ما يكتبه المستخدم، أو قراءة النص المحيط بالمؤشر، أو إرسال بيانات الكتابة إلى جهة خارجية، أو إضافة صلاحية غير ضرورية، يجب رفضها ما لم يثبت أنها ضرورية ويُعتمد لها قرار أمني صريح. لا تدخل أي من هذه القدرات في نطاق المنتج الحالي.
+لا تدمج مرحلة أو تعلن نجاحها دون تحقق CI واختبار القبول المحدد في Linear وملفات التوثيق.

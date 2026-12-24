@@ -4,7 +4,7 @@ The roadmap is gate-based, not date-based. A phase is complete only when its acc
 
 ## Phase 0 — Product and security foundation
 
-**Status:** Documented in this planning baseline.
+**Status:** Documented; implementation is progressing on feat/android-ime-spike.
 
 Deliverables:
 - Product brief and scope.
@@ -146,3 +146,8 @@ Exit gate:
 4. Prove no storage/network leakage.
 5. Measure security benefit and usability cost.
 6. Harden and distribute only after evidence supports the product claim.
+
+
+## Phase 1 implementation tracking
+
+The first implementation slice is documented in [PHASE_1_IME_SPIKE.md](PHASE_1_IME_SPIKE.md). It proves a native InputMethodService and InputConnection path only. It does not include randomization or production keyboard behavior. Phase 1 cannot be marked complete until CI and physical-device acceptance evidence are attached.

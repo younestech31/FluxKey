@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FluxKey</string>
+    <string name="ime_name">لوحة اختبار FluxKey</string>
+    <string name="setup_title">FluxKey — اختبار لوحة Android</string>
+    <string name="setup_intro">يتحقق هذا الإصدار من إمكانية تثبيت FluxKey كلوحة مفاتيح نظامية حقيقية في Android. هذه تجربة تقنية وليست لوحة المفاتيح العشوائية النهائية بعد.</string>
+    <string name="setup_step_one">1. فعّل FluxKey من إعدادات لوحات المفاتيح في Android.</string>
+    <string name="setup_step_two">2. افتح مساحة الاختبار واختر FluxKey من مبدّل لوحات المفاتيح.</string>
+    <string name="setup_step_three">3. اضغط مفتاح F. ينبغي أن يظهر الحرف F في الحقل المحدد.</string>
+    <string name="enable_keyboard">فتح إعدادات لوحة المفاتيح</string>
+    <string name="choose_keyboard">إظهار مبدّل لوحة المفاتيح</string>
+    <string name="open_test_pad">فتح مساحة الاختبار</string>
+    <string name="privacy_note">خط أساس الخصوصية: لا يتضمن هذا النموذج صلاحية الإنترنت أو حسابات أو تحليلات أو سجل كتابة أو جمعاً للنصوص.</string>
+    <string name="settings_unavailable">تعذر فتح إعدادات لوحة المفاتيح في هذا الجهاز.</string>
+    <string name="test_pad_title">مساحة اختبار إدخال FluxKey</string>
+    <string name="test_pad_intro">اضغط على أحد الحقول، واختر FluxKey، ثم اضغط مفتاح F التجريبي. تتيح الحقول التأكد من تشغيل Android للوحة مع أنواع مختلفة من الحقول.</string>
+    <string name="show_picker">تبديل طريقة الإدخال</string>
+    <string name="plain_text_label">نص عادي</string>
+    <string name="plain_text_hint">اضغط لاختبار الكتابة</string>
+    <string name="numeric_label">إدخال رقمي</string>
+    <string name="numeric_hint">اضغط لاختبار الأرقام</string>
+    <string name="phone_label">رقم هاتف</string>
+    <string name="phone_hint">اضغط لاختبار إدخال الهاتف</string>
+    <string name="password_label">كلمة مرور</string>
+    <string name="password_hint">اضغط لاختبار حقل كلمة المرور</string>
+    <string name="multiline_label">نص متعدد الأسطر</string>
+    <string name="multiline_hint">اضغط لاختبار النص متعدد الأسطر</string>
+    <string name="test_keyboard_title">FluxKey — تجربة تقنية</string>
+    <string name="test_keyboard_description">يرسل هذا المفتاح التجريبي حرفاً ثابتاً واحداً إلى حقل الإدخال المحدد.</string>
+    <string name="test_key">F — إرسال حرف تجريبي</string>
+    <string name="test_no_editor">لا يوجد حقل نشط. اضغط على حقل في مساحة الاختبار أولاً.</string>
+    <string name="test_commit_ok">تم إرسال الحرف التجريبي إلى الحقل المحدد.</string>
+    <string name="test_commit_failed">لم يقبل Android الحرف التجريبي.</string>
+</resources>
