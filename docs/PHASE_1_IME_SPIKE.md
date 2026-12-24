@@ -25,10 +25,13 @@ Prove that FluxKey is a genuine Android system input method before implementing 
 | Android Gradle Plugin | 9.4.0 |
 | Gradle | 9.6.0 |
 | JDK | 17 |
-| Compile SDK | Android API 37 |
+| Compile SDK | Android API 37.0 |
 | Target SDK | Android API 37 |
+| Build Tools | 36.0.0 |
 | Minimum SDK | API 26 (provisional; validate device distribution) |
 | Kotlin | AGP built-in Kotlin support |
+
+Android SDK publishes API 37 under `platforms;android-37.0`. The app declares the matching compile SDK with `compileSdk { version = release(37) { minorApiLevel = 0 } }`; the workflow installs that exact package. AGP 9.4.0 supports API 37, Gradle 9.6.0, Build Tools 36.0.0, and JDK 17.
 
 AGP 9 provides built-in Kotlin support; this project therefore does not apply the separate org.jetbrains.kotlin.android plugin. See the official [migration guide](https://developer.android.com/build/migrate-to-built-in-kotlin).
 

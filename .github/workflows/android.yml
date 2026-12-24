@@ -64,8 +64,8 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
 
           "$SDKMANAGER_BIN/sdkmanager" --version
-          (yes || true) | "$SDKMANAGER_BIN/sdkmanager" --licenses
-          "$SDKMANAGER_BIN/sdkmanager" --install "platforms;android-37" "build-tools;36.0.0"
+          (yes 2>/dev/null || true) | "$SDKMANAGER_BIN/sdkmanager" --licenses
+          "$SDKMANAGER_BIN/sdkmanager" --install "platforms;android-37.0" "build-tools;36.0.0"
 
       - name: Set up Gradle 9.6.0 and validate wrapper
         uses: gradle/actions/setup-gradle@v6

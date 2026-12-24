@@ -108,7 +108,10 @@ Do not treat CI as proof against camera inference. That requires the separate ex
 - Android Gradle Plugin: 9.4.0.
 - Gradle Wrapper: 9.6.0, with the official distribution SHA-256 pinned in gradle/wrapper/gradle-wrapper.properties.
 - JDK: 17.
-- compileSdk / targetSdk: 37 (Android 17 stable); Android 18 is a preview and is not the release target.
+- compileSdk: Android API 37.0, expressed as `compileSdk { version = release(37) { minorApiLevel = 0 } }`.
+- SDK Manager platform package: `platforms;android-37.0` (API 37 is published with a minor-version suffix).
+- targetSdk: 37; Build Tools: 36.0.0.
+- Android 18 is a preview and is not the release target.
 - minSdk: 26, provisional until device-distribution evidence is reviewed.
 - Kotlin uses AGP built-in Kotlin support; do not add the separate org.jetbrains.kotlin.android plugin.
 - The app has no runtime dependencies in Phase 1 and declares no INTERNET permission.
