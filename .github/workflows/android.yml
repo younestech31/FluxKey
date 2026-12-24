@@ -20,11 +20,18 @@ jobs:
   verify-and-build:
     name: Verify manifest and build Android app
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
 
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+
+      - name: Runner diagnostics
+        run: |
+          echo "Runner OS: $RUNNER_OS"
+          echo "Runner architecture: $RUNNER_ARCH"
+          java -version
+          df -h /
 
       - name: Set up JDK 17
         uses: actions/setup-java@v4
@@ -37,8 +44,7 @@ jobs:
 
       - name: Install Android 17 SDK
         run: |
-          sdkmanager "platforms;android-37" "build-tools;36.0.0"
-          yes | sdkmanager --licenses
+          sdkmanager --install "platforms;android-37" "build-tools;36.0.0"
 
       - name: Set up Gradle 9.6.0 and validate wrapper
         uses: gradle/actions/setup-gradle@v4
