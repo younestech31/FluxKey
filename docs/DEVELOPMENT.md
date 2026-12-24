@@ -101,3 +101,14 @@ Do not treat CI as proof against camera inference. That requires the separate ex
 - Never add text prediction, suggestions, history, clipboard access, telemetry, network calls, or permissions as “standard keyboard features.”
 - Do not mark work complete without running the relevant tests and reporting exact results.
 - Report unresolved platform/OEM behavior instead of inventing certainty.
+
+
+## Phase 1 pinned toolchain baseline (2026-12-24)
+
+- Android Gradle Plugin: 9.4.0.
+- Gradle Wrapper: 9.6.0, with the official distribution SHA-256 pinned in gradle/wrapper/gradle-wrapper.properties.
+- JDK: 17.
+- compileSdk / targetSdk: 37 (Android 17 stable); Android 18 is a preview and is not the release target.
+- minSdk: 26, provisional until device-distribution evidence is reviewed.
+- Kotlin uses AGP built-in Kotlin support; do not add the separate org.jetbrains.kotlin.android plugin.
+- The app has no runtime dependencies in Phase 1 and declares no INTERNET permission.

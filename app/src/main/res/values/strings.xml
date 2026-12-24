@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FluxKey</string>
+    <string name="ime_name">FluxKey test keyboard</string>
+    <string name="setup_title">FluxKey — Android IME spike</string>
+    <string name="setup_intro">This build verifies that FluxKey can be installed as a real Android system keyboard. It is a technical test, not the randomized keyboard yet.</string>
+    <string name="setup_step_one">1. Enable FluxKey in Android keyboard settings.</string>
+    <string name="setup_step_two">2. Open the test pad and choose FluxKey from the keyboard switcher.</string>
+    <string name="setup_step_three">3. Tap the F key. The focused field should receive the letter F.</string>
+    <string name="enable_keyboard">Open keyboard settings</string>
+    <string name="choose_keyboard">Show keyboard picker</string>
+    <string name="open_test_pad">Open test pad</string>
+    <string name="privacy_note">Privacy baseline: this spike has no Internet permission, accounts, analytics, typing history, or text collection.</string>
+    <string name="settings_unavailable">Android keyboard settings could not be opened on this device.</string>
+    <string name="test_pad_title">FluxKey input test pad</string>
+    <string name="test_pad_intro">Tap a field below, select FluxKey, then press its F test key. The sample fields let us verify that Android starts the IME for different editor types.</string>
+    <string name="show_picker">Switch input method</string>
+    <string name="plain_text_label">Plain text</string>
+    <string name="plain_text_hint">Tap to test text input</string>
+    <string name="numeric_label">Numeric input</string>
+    <string name="numeric_hint">Tap to test numeric input</string>
+    <string name="phone_label">Phone input</string>
+    <string name="phone_hint">Tap to test phone input</string>
+    <string name="password_label">Password input</string>
+    <string name="password_hint">Tap to test password input</string>
+    <string name="multiline_label">Multiline input</string>
+    <string name="multiline_hint">Tap to test multiline input</string>
+    <string name="test_keyboard_title">FluxKey — IME technical spike</string>
+    <string name="test_keyboard_description">This temporary key sends one fixed test character to the focused editor.</string>
+    <string name="test_key">F — send test character</string>
+    <string name="test_no_editor">No active text field. Tap a field in the test pad first.</string>
+    <string name="test_commit_ok">Test character sent to the focused field.</string>
+    <string name="test_commit_failed">Android did not accept the test character.</string>
+</resources>
