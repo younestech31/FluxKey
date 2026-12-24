@@ -1,6 +1,6 @@
 # Phase 1 — Android IME Technical Spike
 
-**Status:** Implemented in source; device/CI validation is pending.  
+**Status:** CI passed (Run #11); physical-device validation is pending.  
 **Branch:** feat/android-ime-spike
 
 ## Objective
